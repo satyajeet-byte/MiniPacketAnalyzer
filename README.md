@@ -140,8 +140,6 @@ The filter applies to the packets already captured; it does not restart capture.
 
 ## Program flow
 
-```m## Program flow
-
 ```mermaid
 flowchart LR
     subgraph Setup
