@@ -140,29 +140,38 @@ The filter applies to the packets already captured; it does not restart capture.
 
 ## Program flow
 
+```m## Program flow
+
 ```mermaid
-flowchart TD
-    A([Start: main.py]) --> B[Parse command-line arguments]
-    B --> C[Detect local IPv4 or use --ip]
-    C --> D[capture.py: open raw socket]
-    D --> E[Capture raw IPv4 bytes]
-    E --> F[parser.py: parse IPv4 header]
-    F --> G{IPv4 protocol}
-    G -->|TCP| H[Parse TCP header]
-    G -->|UDP| I[Parse UDP header]
-    G -->|Other| J[Keep IP-level details]
-    H --> K[Store packet record]
-    I --> K
-    J --> K
-    K --> L{Reached count or stopped?}
-    L -->|No| E
-    L -->|Yes| M[display.py: show packet summary]
-    M --> N{User command}
-    N -->|Packet number| O[Show packet details]
-    O --> N
-    N -->|f| P[filters.py: apply criteria]
-    P --> M
-    N -->|q| Q([Exit])
+flowchart LR
+    subgraph Setup
+        direction TB
+        A([Start: main.py]) --> B[Parse CLI args &<br/>detect local IPv4]
+        B --> C[capture.py:<br/>open raw socket]
+    end
+
+    subgraph Capture["Capture & Parse Loop"]
+        direction TB
+        D[Capture raw IPv4 bytes] --> E[parser.py:<br/>parse IPv4 header]
+        E --> F{Protocol}
+        F -->|TCP| G[Parse TCP]
+        F -->|UDP| H[Parse UDP]
+        F -->|Other| I[IP details only]
+        G & H & I --> J[Store packet record]
+        J --> K{Count reached<br/>or stopped?}
+        K -->|No| D
+    end
+
+    subgraph Interact["Inspect & Filter"]
+        direction TB
+        L[display.py:<br/>show summary] --> M{Command}
+        M -->|Packet #| N[Show details] --> M
+        M -->|f| O[filters.py:<br/>apply criteria] --> L
+        M -->|q| P([Exit])
+    end
+
+    C --> D
+    K -->|Yes| L
 ```
 
 ## Module responsibilities
