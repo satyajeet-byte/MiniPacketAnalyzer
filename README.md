@@ -24,7 +24,7 @@ MiniPacketAnalyzer/
 ├── parser.py        # Manual IPv4, TCP, and UDP parsing
 ├── filters.py       # Filtering captured packet records
 ├── display.py       # Packet summary and detail formatting
-├── requirements.txt  # Dependency list
+├── requirements.txt # Dependency list
 └── README.md        # Documentation
 ```
 
