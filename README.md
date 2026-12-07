@@ -35,31 +35,42 @@ MiniPacketAnalyzer/
 - Administrator privileges for live packet capture
 - No third-party Python packages are required; the implementation uses the standard library.
 
-## Setup
+To run the Mini Packet Analyzer locally, follow the steps below:
 
-1. Install Python from [python.org](https://www.python.org/downloads/) if it is not already installed. During installation, enable **Add Python to PATH**.
-2. Open **PowerShell as Administrator**.
-3. Change directory to the project folder, for example:
+### Prerequisites
 
-   ```powershell
-   cd "C:\Users\<your-user>\Downloads\MiniPacketAnalyzer"
-   ```
+- Make sure you have **Python 3.10 or newer** installed on your machine and added to PATH.
+- **Windows 10/11** with **Administrator privileges** is required for live packet capture (demo mode works without administrator privileges).
 
-4. (Optional) Create and activate a virtual environment:
+### Installation
+   Open **PowerShell as Administrator** and clone this repository to your local machine:
 
    ```powershell
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
+   git clone [https://github.com/](https://github.com/)<satyajeet-byte>/MiniPacketAnalyzer.git
+   cd MiniPacketAnalyzer
    ```
 
-5. Install requirements:
+### Usage
+
+#### Desktop Interface (GUI)
+
+1. Run the desktop application locally:
 
    ```powershell
-   python -m pip install -r requirements.txt
+   python gui.py
    ```
 
-   `requirements.txt` intentionally contains no external packages. This command is included for reproducible setup and will not install packet-decoding libraries.
+2. The Mini Packet Analyzer window will open. Click **Start capture** to capture live IPv4 traffic, or **Load demo** to explore 12 synthetic packets without network access.
 
+#### Command-Line Interface (CLI)
+
+1. Run the CLI analyzer locally:
+
+   ```powershell
+   python main.py --count 50
+   ```
+
+2. After capture completes, enter a packet number to inspect its headers and payload, `f` to apply filters, or `q` to quit.
 ## Graphical interface
 
 Launch from the project directory:
