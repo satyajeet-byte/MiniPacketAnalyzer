@@ -46,7 +46,7 @@ To run the Mini Packet Analyzer locally, follow the steps below:
    Open **PowerShell as Administrator** and clone this repository to your local machine:
 
    ```powershell
-   git clone [https://github.com/](https://github.com/)<satyajeet-byte>/MiniPacketAnalyzer.git
+   git clone https://github.com/satyajeet-byte/MiniPacketAnalyzer.git
    cd MiniPacketAnalyzer
    ```
 
